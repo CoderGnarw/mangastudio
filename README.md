@@ -4,7 +4,7 @@ Inkframe is a local-first manga creation studio for storyboarding, page planning
 
 ## Architecture
 
-The current app uses React and Vite for the interface, with an Electron desktop shell for Windows, macOS, and Linux packaging. Project pages and editable panel text autosave to browser local storage in the renderer. The JSON project package is a portable export of the current script and page layouts. UI concerns are in `src/main.jsx` and `src/style.css`; `electron.cjs` contains only desktop window setup. The generation control is an explicit, offline demo adapter boundary, ready to be replaced by separately tested local-model or cloud adapters. No provider credentials, image uploads, analytics, or network generation are implemented.
+The current app uses React and Vite for the interface. Project pages and editable panel text autosave to browser local storage. The JSON project package is a portable export of the current script and page layouts. UI concerns are in `src/main.jsx` and `src/style.css`. The Windows desktop shell uses pywebview with the system WebView2 runtime, packaged as a standalone executable with PyInstaller and wrapped in a standard Inno Setup installer. Electron remains a development desktop shell for other platforms. The generation control is an explicit, offline demo adapter boundary, ready to be replaced by separately tested local-model or cloud adapters. No provider credentials, image uploads, analytics, or network generation are implemented.
 
 The interface demonstrates connected story, storyboard, editor, lettering, character reference, privacy confirmation, and export flows. Story text is preserved as entered. Panel framing and descriptions are editable. Pages and panels can be added, page order can be changed, and text layers are independent from artwork. The included artwork is a CSS storyboard placeholder, not an AI image or distributable artwork asset.
 
@@ -14,9 +14,9 @@ The interface demonstrates connected story, storyboard, editor, lettering, chara
 - Development: `npm install`, then `npm run dev`.
 - Production web build: `npm run build`.
 - Electron desktop: build first with `npm run build`, then `npm run desktop`.
-- Windows installer: `npm run dist:win` on Windows. The NSIS installer is written to `release/`.
+- Windows installer: on Windows, install Python 3.12, Inno Setup 6, and WebView2 Runtime, then run `npm install`, `npm run build`, `python -m pip install pyinstaller pywebview`, and `npm run dist:win`. The installer is written to `release/Inkframe-Setup.exe`.
 
-A GitHub Actions workflow builds a Windows NSIS installer on tagged releases. Download the `.exe` from the release assets after the workflow completes. The repository itself cannot attach a prebuilt `.exe` from this Linux development environment.
+A GitHub Actions workflow builds the Windows installer on tagged releases. It creates a bundled desktop executable and wraps it with Inno Setup. Download `Inkframe-Setup.exe` from the GitHub release assets after the workflow completes. Windows requires the Microsoft Edge WebView2 Runtime, which is included on many current Windows installations and can be installed separately from Microsoft if missing.
 
 ## Privacy and providers
 

@@ -11,4 +11,4 @@ Inkframe uses the following open-source packages at runtime or during developmen
 - @testing-library/react, MIT License.
 - electron-builder, MIT License.
 
-The UI references Google Fonts CSS for DM Sans and Manrope when network access is available. Fonts are not bundled. For offline or redistributed builds, replace this with locally bundled font files and include their applicable font license notices. No manga artwork or model dataset is bundled.
+The interface uses local system font fallbacks. No remote fonts, manga artwork, or model dataset are bundled.
