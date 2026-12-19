@@ -1,5 +1,5 @@
 #define MyAppName "Inkframe"
-#define MyAppVersion "0.1.5"
+#define MyAppVersion "0.1.6"
 #define MyAppPublisher "Inkframe contributors"
 
 [Setup]
