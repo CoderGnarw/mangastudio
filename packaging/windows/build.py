@@ -28,6 +28,9 @@ def main():
         cwd=ROOT,
         check=True,
     )
+    bundled_python = ROOT / "dist" / "Inkframe" / "_internal" / f"python{sys.version_info.major}{sys.version_info.minor}.dll"
+    if not bundled_python.is_file():
+        raise SystemExit(f"PyInstaller output is incomplete, missing {bundled_python}")
     iscc = shutil.which("ISCC.exe") or shutil.which("ISCC")
     if not iscc:
         candidates = [

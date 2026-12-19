@@ -1,5 +1,5 @@
 #define MyAppName "Inkframe"
-#define MyAppVersion "0.1.3"
+#define MyAppVersion "0.1.4"
 #define MyAppPublisher "Inkframe contributors"
 
 [Setup]
@@ -25,7 +25,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
 
 [Files]
-Source: "..\..\dist\Inkframe\Inkframe.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\dist\Inkframe\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\Inkframe"; Filename: "{app}\Inkframe.exe"
