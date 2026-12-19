@@ -16,7 +16,16 @@ jobs:
           cache: npm
       - run: npm install
       - run: npm run build
-      - run: npm run dist:win
+      - name: Build Windows installer with retry
+        shell: pwsh
+        run: |
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            Write-Host "Installer build attempt $attempt of 3"
+            npm run dist:win
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($attempt -lt 3) { Start-Sleep -Seconds (10 * $attempt) }
+          }
+          exit 1
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
