@@ -1,5 +1,5 @@
 #define MyAppName "Inkframe"
-#define MyAppVersion "0.1.6"
+#define MyAppVersion "0.1.7"
 #define MyAppPublisher "Inkframe contributors"
 
 [Setup]
@@ -7,6 +7,7 @@ AppId={{7D5DB69A-6DD8-4C80-9470-7B27095D197F}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+SetupIconFile=..\..\assets\inkframe.ico
 DefaultDirName={autopf}\Inkframe
 DefaultGroupName=Inkframe
 DisableProgramGroupPage=yes

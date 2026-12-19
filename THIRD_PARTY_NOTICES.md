@@ -10,5 +10,9 @@ Inkframe uses the following open-source packages at runtime or during developmen
 - jsdom, MIT License.
 - @testing-library/react, MIT License.
 - electron-builder, MIT License.
+- pywebview, BSD 3-Clause License.
+- PyInstaller, GPLv2 with the PyInstaller exception for bundled applications.
+- Pillow, HPND License, used to render application icons during packaging.
+- Inno Setup, Inno Setup License, used to create the Windows installer.
 
 The interface uses local system font fallbacks. No remote fonts, manga artwork, or model dataset are bundled.

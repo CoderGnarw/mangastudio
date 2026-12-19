@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     if sys.platform != "win32":
         raise SystemExit("The Windows installer must be built on Windows.")
+    subprocess.run([sys.executable, str(ROOT / "assets" / "render_icon.py")], cwd=ROOT, check=True)
+    icon = ROOT / "assets" / "inkframe.ico"
     subprocess.run(
         [
             sys.executable,
@@ -21,8 +23,12 @@ def main():
             "--windowed",
             "--name",
             "Inkframe",
+            "--icon",
+            str(icon),
             "--add-data",
             f"{ROOT / 'dist'};dist",
+            "--add-data",
+            f"{icon};assets",
             str(ROOT / "packaging" / "windows" / "launcher.py"),
         ],
         cwd=ROOT,

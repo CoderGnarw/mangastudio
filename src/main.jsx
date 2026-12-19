@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {LayoutGrid, BookOpen, Users, Image, PanelsTopLeft, WandSparkles, Layers3, Download, Settings, Search, Plus, ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, Save, Check, CircleHelp, Eye, Sparkles, ArrowUpRight, X, Upload, ShieldCheck, Clock3, Play, SlidersHorizontal, MessageSquare, FileText, CircleAlert, PanelTop, Trash2, Undo2, Redo2, ZoomIn, ZoomOut, Maximize2, Menu, CheckCircle2} from 'lucide-react';
 import './style.css';
 import './workspaces.css';
+import brandIcon from '../assets/inkframe-icon.png';
 
 const initialPages=[
  {id:1,label:'01',title:'A quiet beginning',panels:[{id:1,kind:'WIDE ESTABLISHING',desc:'Rain drifts across the old tram station. Hana waits beneath the clock.',character:'Hana',tone:'Atmosphere',text:'The last tram is always late.'},{id:2,kind:'CLOSE-UP',desc:'A paper crane rests in a puddle, its ink beginning to run.',character:'Prop',tone:'Detail',text:''},{id:3,kind:'MEDIUM SHOT',desc:'Hana notices the crane and kneels to pick it up.',character:'Hana',tone:'Discovery',text:'Someone was here.'}]},
@@ -38,7 +39,7 @@ export function App(){
  const exportJson=()=>{const blob=new Blob([JSON.stringify({format:'inkframe-project',version:1,title:'The Paper Crane',pages,script},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-paper-crane.inkframe.json';a.click();URL.revokeObjectURL(a.href);setToast('Project package downloaded');};
  const changeSection=(s)=>setSection(s);
  return <div className="app-shell">
-  <aside className="sidebar"><div className="brand"><div className="brand-mark"><span></span><span></span><span></span></div><div><b>inkframe</b><small>CREATIVE STUDIO</small></div><button className="icon-btn sidebar-toggle" aria-label="Collapse sidebar"><PanelTop size={16}/></button></div>
+  <aside className="sidebar"><div className="brand"><div className="brand-mark"><img src={brandIcon} alt=""/></div><div><b>inkframe</b><small>CREATIVE STUDIO</small></div><button className="icon-btn sidebar-toggle" aria-label="Collapse sidebar"><PanelTop size={16}/></button></div>
    <div className="workspace-switch"><div className="project-avatar">P</div><div className="switch-text"><b>The Paper Crane</b><span>Series workspace</span></div><ChevronDown size={15}/></div>
    <nav>{nav.map(([group,items])=><section className="nav-group" key={group}><div className="nav-label">{group}</div>{items.map(([label,Icon])=><button key={label} className={`nav-item ${section===label?'active':''}`} onClick={()=>changeSection(label)}><Icon size={17}/><span>{label}</span>{label==='Generation queue'&&<i className="nav-dot"/>}</button>)}</section>)}</nav>
    <div className="sidebar-bottom"><div className="local-card"><div className="local-top"><ShieldCheck size={15}/><span>LOCAL-FIRST</span><span className="green-dot"/></div><p>Your project stays on this device. No cloud provider connected.</p><button onClick={()=>setDialog('privacy')}>Privacy settings <ArrowUpRight size={13}/></button></div><div className="profile"><div className="profile-avatar">A</div><div><b>Artist workspace</b><span>Free studio</span></div><MoreHorizontal size={17}/></div></div>
