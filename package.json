@@ -1,0 +1,12 @@
+{
+  "name": "inkframe-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first manga creation studio",
+  "type": "module",
+  "main": "electron.cjs",
+  "scripts": {"dev":"vite --host 0.0.0.0", "build":"vite build", "test":"vitest run", "desktop":"electron .", "dist:win":"electron-builder --win nsis"},
+  "dependencies": {"@vitejs/plugin-react":"latest", "vite":"latest", "react":"latest", "react-dom":"latest", "lucide-react":"^0.468.0", "electron":"^33.2.1"},
+  "devDependencies": {"vitest":"latest", "jsdom":"latest", "@testing-library/react":"^16.1.0", "electron-builder":"^25.1.8"},
+  "build": {"appId":"studio.inkframe.app", "productName":"Inkframe", "directories":{"output":"release"}, "files":["dist/**/*","electron.cjs","package.json"], "win":{"target":["nsis"]}, "nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true}}
+}
